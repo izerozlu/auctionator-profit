@@ -1,0 +1,9 @@
+## Interface: 16002, 16001
+## Title: Auctionator Profit
+## Notes: Shows profit over vendor in item tooltips using Auctionator's auction price (always or while holding Shift), blocks Auctionator posts below vendor, and can show a profit breakdown in the Selling tab.
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Coin_02
+## Dependencies: Auctionator
+## SavedVariables: AuctionatorProfitDB
+
+AuctionatorProfit.lua
