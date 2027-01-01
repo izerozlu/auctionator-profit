@@ -18,7 +18,7 @@ local COLOR_RESET = "|r"
 local DEFAULTS = {
   mode = "shift",           -- "always" | "shift" | "off"
   showHint = true,          -- show "Hold Shift..." while in shift mode and Shift is up
-  blockBelowVendor = true,  -- turn off Post in Auctionator's Selling tab below vendor
+  blockBelowVendor = true,  -- confirm before posting below vendor in Auctionator's Selling tab
   showSellingText = false,  -- show the profit breakdown in Auctionator's Selling tab
   duration = 24,            -- listing duration used for the tooltip deposit (2, 8 or 24)
 }
@@ -37,6 +37,7 @@ local strings = {
     AH_CUT = "AH cut: ",
     DEPOSIT = "Deposit: ",
     VENDOR = "Vendor: ",
+    CONFIRM_LOSS = "This listing would lose %s compared to vendoring the item. Post it anyway?",
   },
   deDE = {
     PROFIT = "Gewinn",
@@ -46,6 +47,7 @@ local strings = {
     AH_CUT = "AH-Gebühr: ",
     DEPOSIT = "Kaution: ",
     VENDOR = "Händler: ",
+    CONFIRM_LOSS = "Dieses Angebot würde %s weniger einbringen als der Verkauf an einen Händler. Trotzdem einstellen?",
   },
   frFR = {
     PROFIT = "Profit",
@@ -55,6 +57,7 @@ local strings = {
     AH_CUT = "Commission HV : ",
     DEPOSIT = "Dépôt : ",
     VENDOR = "Marchand : ",
+    CONFIRM_LOSS = "Cette enchère vous ferait perdre %s par rapport à la vente à un marchand. La publier quand même ?",
   },
   esES = {
     PROFIT = "Beneficio",
@@ -64,6 +67,7 @@ local strings = {
     AH_CUT = "Comisión subasta: ",
     DEPOSIT = "Depósito: ",
     VENDOR = "Vendedor: ",
+    CONFIRM_LOSS = "Esta subasta perdería %s en comparación con vender el objeto a un vendedor. ¿Publicarla de todos modos?",
   },
   esMX = {
     PROFIT = "Ganancia",
@@ -73,6 +77,7 @@ local strings = {
     AH_CUT = "Comisión subasta: ",
     DEPOSIT = "Depósito: ",
     VENDOR = "Vendedor: ",
+    CONFIRM_LOSS = "Esta subasta perdería %s en comparación con vender el objeto a un vendedor. ¿Publicarla de todas formas?",
   },
   itIT = {
     PROFIT = "Profitto",
@@ -82,6 +87,7 @@ local strings = {
     AH_CUT = "Commissione asta: ",
     DEPOSIT = "Deposito: ",
     VENDOR = "Mercante: ",
+    CONFIRM_LOSS = "Questa asta perderebbe %s rispetto alla vendita al mercante. Pubblicarla comunque?",
   },
   ptBR = {
     PROFIT = "Lucro",
@@ -91,6 +97,7 @@ local strings = {
     AH_CUT = "Taxa do leilão: ",
     DEPOSIT = "Caução: ",
     VENDOR = "Vendedor: ",
+    CONFIRM_LOSS = "Este leilão teria uma perda de %s em relação à venda ao vendedor. Publicar mesmo assim?",
   },
   ruRU = {
     PROFIT = "Прибыль",
@@ -100,6 +107,7 @@ local strings = {
     AH_CUT = "Комиссия аукциона: ",
     DEPOSIT = "Залог: ",
     VENDOR = "Торговец: ",
+    CONFIRM_LOSS = "Этот лот принесёт на %s меньше, чем продажа торговцу. Всё равно выставить?",
   },
   koKR = {
     PROFIT = "수익",
@@ -109,6 +117,7 @@ local strings = {
     AH_CUT = "경매 수수료: ",
     DEPOSIT = "보증금: ",
     VENDOR = "상점: ",
+    CONFIRM_LOSS = "이 경매는 상점 판매보다 %s 손해입니다. 그래도 등록하시겠습니까?",
   },
   zhCN = {
     PROFIT = "利润",
@@ -118,6 +127,7 @@ local strings = {
     AH_CUT = "拍卖手续费: ",
     DEPOSIT = "保管费: ",
     VENDOR = "商人: ",
+    CONFIRM_LOSS = "该拍卖将比卖给商人少赚 %s。仍要上架吗？",
   },
   zhTW = {
     PROFIT = "利潤",
@@ -127,6 +137,7 @@ local strings = {
     AH_CUT = "拍賣手續費: ",
     DEPOSIT = "保管費: ",
     VENDOR = "商人: ",
+    CONFIRM_LOSS = "此拍賣將比賣給商人少賺 %s。仍要上架嗎？",
   },
 }
 
@@ -476,7 +487,7 @@ local function RegisterTooltipHooks()
 end
 
 -- ---------------------------------------------------------------------------
--- Auctionator Selling tab: block posts below vendor + optional profit breakdown
+-- Auctionator Selling tab: confirm below-vendor posts + optional profit breakdown
 -- ---------------------------------------------------------------------------
 
 local function SetupSelling()
@@ -580,15 +591,119 @@ local function SetupSelling()
     return result, detail
   end
 
+  local function FindPostButton(self)
+    local direct = self.PostButton or self.Postbutton or self.PostBtn
+    if direct and type(direct.GetScript) == "function" then return direct end
+    local ok = pcall(function()
+      for key, value in pairs(self) do
+        if type(key) == "string" and key:lower():find("post", 1, true)
+          and type(value) == "table" and type(value.GetScript) == "function" then
+          direct = value
+          break
+        end
+      end
+    end)
+    if ok and direct then return direct end
+
+    local seen = {}
+    local function scan(root, depth)
+      if depth > 3 or type(root.GetChildren) ~= "function" then return nil end
+      local childrenOk, children = pcall(function() return { root:GetChildren() } end)
+      if not childrenOk or type(children) ~= "table" then return nil end
+      for _, child in ipairs(children) do
+        if not seen[child] then
+          seen[child] = true
+          if type(child.GetObjectType) == "function" and child:GetObjectType() == "Button" then
+            local name = type(child.GetName) == "function" and child:GetName()
+            local text = type(child.GetText) == "function" and child:GetText()
+            if (type(name) == "string" and name:lower():find("post", 1, true))
+              or (type(text) == "string" and text:lower():find("post", 1, true)) then
+              return child
+            end
+          end
+          local found = scan(child, depth + 1)
+          if found then return found end
+        end
+      end
+      return nil
+    end
+    return scan(self, 1)
+  end
+
+  local pendingLossConfirm
+  local function ShowLossConfirm(self, button, original, profit, ...)
+    if type(_G.StaticPopup_Show) ~= "function" or type(_G.StaticPopupDialogs) ~= "table" then
+      return false
+    end
+    local data = { button = button, original = original, args = { ... } }
+    _G.StaticPopupDialogs["AUCTIONATORPROFIT_CONFIRM_LOSS"] = {
+      text = L.CONFIRM_LOSS,
+      button1 = _G.YES or "Yes",
+      button2 = _G.NO or "No",
+      OnAccept = function(_, popupData)
+        local pending = popupData or pendingLossConfirm
+        pendingLossConfirm = nil
+        if pending and pending.button and pending.original then
+          pcall(pending.original, pending.button, unpack(pending.args))
+        end
+      end,
+      timeout = 0,
+      whileDead = true,
+      hideOnEscape = true,
+      preferredIndex = 3,
+    }
+    local ok, dialog = pcall(_G.StaticPopup_Show,
+      "AUCTIONATORPROFIT_CONFIRM_LOSS", Money(-profit), nil, data)
+    if ok and dialog ~= nil then
+      pendingLossConfirm = data
+      return true
+    end
+    pendingLossConfirm = nil
+    return false
+  end
+
+  local function InstallPostConfirm(self)
+    local button = self.apPostButton
+    if button then
+      local script = type(button.GetScript) == "function" and button:GetScript("OnClick")
+      if script == self.apPostClickWrapper then return end
+    end
+    button = FindPostButton(self)
+    if not button then return end
+    local original = type(button.GetScript) == "function" and button:GetScript("OnClick")
+    if type(original) ~= "function" then return end
+    local wrapper
+    wrapper = function(clicked, ...)
+      if DB().blockBelowVendor then
+        local breakdown = SafeSaleBreakdown(self)
+        if breakdown and breakdown.profit < 0 then
+          if ShowLossConfirm(self, clicked, original, breakdown.profit, ...) then
+            return
+          end
+        end
+      end
+      return original(clicked, ...)
+    end
+    if type(button.SetScript) ~= "function" then return end
+    local ok = pcall(button.SetScript, button, "OnClick", wrapper)
+    if not ok then return end
+    self.apPostButton = button
+    self.apPostClickWrapper = wrapper
+  end
+
   local origState = mixin.GetPostButtonState
   if type(origState) == "function" then
     mixin.GetPostButtonState = function(self, ...)
       local allowed = origState(self, ...)
       if not allowed then return false end
+      InstallPostConfirm(self)
       if not DB().blockBelowVendor then return allowed end
       local breakdown = SafeSaleBreakdown(self)
-      if breakdown == nil then return allowed end
-      return breakdown.profit >= 0
+      if breakdown == nil or breakdown.profit >= 0 then return allowed end
+      -- Let the button stay clickable once we can confirm the post with a
+      -- dialog. Until the button is hooked, fall back to blocking it.
+      if self.apPostButton then return allowed end
+      return false
     end
   end
 
@@ -609,6 +724,7 @@ local function SetupSelling()
   if type(origUpdate) == "function" then
     mixin.OnUpdate = function(self, ...)
       origUpdate(self, ...)
+      InstallPostConfirm(self)
       local resultFs, detailFs = self.apProfitText, self.apProfitDetail
       local function Clear()
         if resultFs then resultFs:SetText("") end
@@ -725,7 +841,7 @@ local function BuildOptions()
   sellingHeader:SetPoint("TOPLEFT", 16, -202)
   sellingHeader:SetText("Auctionator Selling tab")
 
-  local blockCheck = AddCheck(panel, "blockBelowVendor", "Block posting when the profit is below vendor", 16, -226)
+  local blockCheck = AddCheck(panel, "blockBelowVendor", "Confirm before posting below vendor", 16, -226)
   local textCheck = AddCheck(panel, "showSellingText", "Show the profit breakdown next to the item name in the Selling tab", 16, -260)
 
   local durationHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
@@ -810,7 +926,7 @@ local function PrintStatus()
   local db = DB()
   print(CHAT_PREFIX .. "tooltip mode: " .. (MODE_LABELS[db.mode] or db.mode) .. ".")
   print(CHAT_PREFIX .. "Shift hint: " .. (db.showHint and "on" or "off") .. ".")
-  print(CHAT_PREFIX .. "block posts below vendor: " .. (db.blockBelowVendor and "on" or "off") .. ".")
+  print(CHAT_PREFIX .. "confirm below-vendor posts: " .. (db.blockBelowVendor and "on" or "off") .. ".")
   print(CHAT_PREFIX .. "Selling tab profit breakdown: " .. (db.showSellingText and "on" or "off") .. ".")
   print(CHAT_PREFIX .. ("listing duration: %d hours (deposit %d%%)."):format(
     db.duration, ns.DEPOSIT_RATES[db.duration] or 0))
@@ -820,7 +936,7 @@ local function PrintHelp()
   print(CHAT_PREFIX .. "commands:")
   print("  /aprofit always | shift | off - when tooltip values are shown.")
   print("  /aprofit hint - toggle the \"Hold Shift\" hint.")
-  print("  /aprofit block - toggle blocking posts below vendor.")
+  print("  /aprofit confirm - toggle the below-vendor confirmation dialog.")
   print("  /aprofit text - toggle the Selling tab profit breakdown.")
   print("  /aprofit duration 2 | 8 | 24 - duration used for the tooltip deposit.")
   print("  /aprofit options - open the settings panel.")
@@ -851,11 +967,11 @@ local function HandleSlash(msg)
     print(CHAT_PREFIX .. "Shift hint " .. (db.showHint and "on" or "off") .. ".")
     return
   end
-  if cmd == "block" then
+  if cmd == "confirm" or cmd == "block" then
     local db = DB()
     db.blockBelowVendor = not db.blockBelowVendor
     Changed()
-    print(CHAT_PREFIX .. "blocking posts below vendor " .. (db.blockBelowVendor and "on" or "off") .. ".")
+    print(CHAT_PREFIX .. "below-vendor confirmation " .. (db.blockBelowVendor and "on" or "off") .. ".")
     return
   end
   if cmd == "text" then

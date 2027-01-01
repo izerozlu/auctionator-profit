@@ -2,7 +2,7 @@
 
 **See what an item really earns you, right in its tooltip.**
 
-Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside **Auctionator**. Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also blocks Auctionator posts that would sell below vendor.
+Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside **Auctionator**. Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also asks for confirmation before Auctionator posts a listing that would sell below vendor.
 
 ## Features
 
@@ -12,7 +12,7 @@ Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client 
 - **Hold Shift hint:** a muted hint line tells you Shift has values for the hovered item; press or release Shift and the tooltip updates immediately.
 - **Stack-aware:** hovering a stack (bags, bank, etc.) shows vendor, auction and profit totals for the whole stack.
 - **Loss warning:** negative profit is shown in red as `Loss: -X`; profit is green.
-- **Selling tab guard:** blocks Auctionator's Post button (and posting) when a listing would earn less than vendoring, for both the quantity and stack layouts. The check uses the deposit Auctionator calculated for the current listing.
+- **Selling tab confirmation:** before posting a listing that would earn less than vendoring, shows a modal confirmation showing the loss. Works for both the quantity and stack layouts and uses the deposit Auctionator calculated for the current listing. You can disable the confirmation in the settings.
 - **Optional Selling tab breakdown:** show the result and the full calculation (sale total, AH cut, deposit, vendor value) next to the item name in Auctionator's Selling tab, with color-coded labels, deductions and result.
 - **Localized display strings:** 11 client locales, with English fallback.
 - **Settings panel:** Options > AddOns > Auctionator Profit, with a Reset to defaults button.
@@ -64,7 +64,7 @@ Open **Options > AddOns > Auctionator Profit** or run `/aprofit options`:
 
 - **Tooltip mode:** Always / Shift only / Off
 - **Show the "Hold Shift" hint while an item is hovered**
-- **Block posting when the profit is below vendor**
+- **Confirm before posting when the profit is below vendor**
 - **Show the profit breakdown next to the item name in the Selling tab**
 - **Tooltip listing duration (deposit):** 2 hours (5%) / 8 hours (20%) / 24 hours (60%)
 - **Reset to defaults**
@@ -80,7 +80,7 @@ All commands use `/aprofit` (alias `/auctionatorprofit`):
 | `/aprofit shift` | Show tooltip values only while holding Shift (default). |
 | `/aprofit off` | Turn tooltip values off. |
 | `/aprofit hint` | Toggle the "Hold Shift" hint. |
-| `/aprofit block` | Toggle blocking Selling tab posts below vendor. |
+| `/aprofit confirm` | Toggle the below-vendor confirmation dialog (`block` also works). |
 | `/aprofit text` | Toggle the profit breakdown in Auctionator's Selling tab. |
 | `/aprofit duration 2\|8\|24` | Set the listing duration used for the tooltip deposit. |
 | `/aprofit options` or `/aprofit config` | Open the settings panel. |
@@ -96,7 +96,7 @@ All commands use `/aprofit` (alias `/auctionatorprofit`):
 | `AGENTS.md` | Development notes and design decisions. |
 | `build.mjs` | Development tooling: bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | Publish archive containing only the `.toc` and `.lua` inside an `AuctionatorProfit/` folder (git-ignored). |
-| `assets/icon.jpeg` | Addon icon for the project listing (site asset only, not shipped). |
+| `assets/icon.png` | Addon icon for the project listing (site asset only, not shipped). |
 | `DESCRIPTION.md` | Project description for the CurseForge page. |
 | `CHANGELOG.md` | Release notes. |
 

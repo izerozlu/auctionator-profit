@@ -5,8 +5,8 @@
 AuctionatorProfit is a companion addon for **Auctionator** on the **WoW Forever** client
 (a custom Classic-era client, TOC Interface 16002 / 16001 for game versions 1.60.2
 and 1.60.1). It shows the profit over vendor in **item tooltips** — always, only while holding Shift
-(default), or off — using Auctionator's auction price, and keeps the below-vendor posting
-guard plus an optional profit breakdown in Auctionator's Selling tab. Auctionator already
+(default), or off — using Auctionator's auction price, and adds a below-vendor posting
+confirmation plus an optional profit breakdown in Auctionator's Selling tab. Auctionator already
 shows the auction price and the vendor price is used only for the math, so neither gets
 its own tooltip line.
 
@@ -23,7 +23,7 @@ public API and the client's tooltip APIs.
 | `AuctionatorProfit.lua` | The entire addon (single file by design). See code map below. |
 | `build.mjs` | Dev tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | The publish archive — rebuilt before each release, always kept in this folder (git-ignored). |
-| `assets/icon.jpeg` | Addon icon for the project listing (1024x1024, site asset only, excluded from the publish archive). |
+| `assets/icon.png` | Addon icon for the project listing (1024x1024, site asset only, excluded from the publish archive). |
 | `DESCRIPTION.md` | Project description source for the CurseForge page. |
 | `README.md` | Repository landing page. |
 | `CHANGELOG.md` | Release notes — keep the top section in sync with `## Version:` in the `.toc`. |
@@ -78,7 +78,9 @@ No automated test suite lives in the addon folder. Useful checks:
    `RedrawTooltip`, `ns.RefreshVisibleTooltips`, `OnModifierStateChanged`,
    `RegisterTooltipHooks`.
 5. **Selling tab hooks** — `SetupSelling` wraps `AuctionatorSaleItemMixin.GetPostButtonState`
-   and `AuctionatorSaleItemMixin.OnUpdate`; `SaleBreakdown` handles both the quantity layout
+   and `AuctionatorSaleItemMixin.OnUpdate`, hooks the Post button click with a
+   `StaticPopup` confirmation for below-vendor posts (`ShowLossConfirm`, `InstallPostConfirm`),
+   and builds the readout; `SaleBreakdown` handles both the quantity layout
    (`Quantity`, `Price`, `BidPrice`) and stack layout (`item.stackSize`, `GetNumStacks`,
    `GetStackSize`, `StackPrice`, `GetBidAmount`, `GetDeposit`) and returns gross, cut,
    deposit, vendor and profit; `FormatBreakdown` builds the two-line readout.
@@ -102,8 +104,12 @@ No automated test suite lives in the addon folder. Useful checks:
   auction price exists. If item data has not loaded, it adds nothing.
 - Profit in tooltips uses `DepositFor(vendorTotal, db.duration)`; Selling tab uses
   `self:GetDeposit()` from Auctionator and `Auctionator.Constants.AfterAHCut`.
-- Selling tab blocking: returns false from `GetPostButtonState` when profit < 0; nil profit
-  (data loading) falls through to Auctionator's original answer.
+- Selling tab confirmation: below-vendor posts open a modal `StaticPopup` showing the loss;
+  accepting calls the original Post button click. `GetPostButtonState` keeps the button
+  clickable once the click hook is installed (`self.apPostButton`), and falls back to
+  returning false before that or if the popup is unavailable. Nil profit (data loading)
+  falls through to Auctionator's original answer. The setting keeps the legacy
+  `blockBelowVendor` key and `/aprofit block` remains a slash alias for `/aprofit confirm`.
 - Optional Selling tab readout is two FontStrings on one row: a `GameFontHighlightLarge`
   result (`self.apProfitText`, green/red) anchored to the bottom-left of the quantity input
   box (its top-left, 4 px up; candidate fields `Quantity`, `StackQuantity`, `NumStacks`,
@@ -119,9 +125,9 @@ No automated test suite lives in the addon folder. Useful checks:
 
 - **Single-file layout** matching `MisketRings` / `ConsumeCheck`: `.toc` + one `.lua`,
   `AGENTS.md`, `README.md`, `DESCRIPTION.md`, `CHANGELOG.md`, `build.mjs`, `.gitignore`,
-  `assets/icon.jpeg`, publish `.zip`. Do not split into `Core/*.lua` again.
+  `assets/icon.png`, publish `.zip`. Do not split into `Core/*.lua` again.
 - **In-game Addon List icon**: `.toc` `IconTexture: Interface\Icons\INV_Misc_Coin_02`
-  (a stock gold coin icon available on Forever). `assets/icon.jpeg` is only for the site
+  (a stock gold coin icon available on Forever). `assets/icon.png` is only for the site
   listing and is not loaded by the game.
 - **Interface version** `16002, 16001` like the other custom addons (not the retail
   Classic lines HatedProfit lists).
@@ -147,6 +153,9 @@ No automated test suite lives in the addon folder. Useful checks:
   `IsForbidden`, combat-secret tooltips); errors in our code must never break a tooltip.
 - **Selling tab hook is installed at file load** (after Auctionator due to `Dependencies`)
   and returns early if `AuctionatorSaleItemMixin`/`GetDeposit` is missing.
+- **Selling tab confirmation**: `GetPostButtonState` no longer hard-blocks below-vendor
+  posts once the Post button click is hooked; the confirmation popup is the gate. Keep the
+  block fallback only for when the button or `StaticPopup_Show` is unavailable.
 - **Selling tab breakdown**: the optional readout shows the result plus `Sale | AH cut |
   Deposit | Vendor`, using the actual deposit from `self:GetDeposit()` and
   `Auctionator.Constants.AfterAHCut`. Do not simplify it back to a single profit line unless
