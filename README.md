@@ -1,24 +1,24 @@
 # Auctionator Profit
 
-**See what an item really earns you — right in its tooltip.**
+**See what an item really earns you, right in its tooltip.**
 
-Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside **Auctionator**. Hover an item to see what you would actually earn over vendoring it — optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also blocks Auctionator posts that would sell below vendor.
+Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside **Auctionator**. Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also blocks Auctionator posts that would sell below vendor.
 
 ## Features
 
-- **Tooltip values** — profit over vendor on item tooltips, calculated from Auctionator's auction price. Auctionator already shows the auction price itself, so it is not repeated; the vendor price is used for the math but is not shown either.
-- **Profit math** — the buyout after the 5% auction house cut, minus the listing deposit, minus what a vendor would pay.
-- **Three display modes** — **Shift only** (default), **Always**, or **Off**.
-- **Hold Shift hint** — a muted hint line tells you Shift has values for the hovered item; press or release Shift and the tooltip updates immediately.
-- **Stack-aware** — hovering a stack (bags, bank, etc.) shows vendor, auction and profit totals for the whole stack.
-- **Loss warning** — negative profit is shown in red as `Loss: -X`; profit is green.
-- **Selling tab guard** — blocks Auctionator's Post button (and posting) when a listing would earn less than vendoring, for both the quantity and stack layouts. The check uses the deposit Auctionator calculated for the current listing.
-- **Optional Selling tab breakdown** — show the result and the full calculation (sale total, AH cut, deposit, vendor value) next to the item name in Auctionator's Selling tab, with color-coded labels, deductions and result.
-- **Localized display strings** — 11 client locales, with English fallback.
-- **Settings panel** — Options > AddOns > Auctionator Profit, with a Reset to defaults button.
-- **Slash commands** — `/aprofit` and `/auctionatorprofit`.
-- **Addon List icon** — uses the gold coin icon (`INV_Misc_Coin_02`) in the in-game AddOns list.
-- **Quiet on login** — no chat messages when you log in or reload.
+- **Tooltip values:** profit over vendor on item tooltips, calculated from Auctionator's auction price. Auctionator already shows the auction price itself, so it is not repeated; the vendor price is used for the math but is not shown either.
+- **Profit math:** the buyout after the 5% auction house cut, minus the listing deposit, minus what a vendor would pay.
+- **Three display modes:** **Shift only** (default), **Always**, or **Off**.
+- **Hold Shift hint:** a muted hint line tells you Shift has values for the hovered item; press or release Shift and the tooltip updates immediately.
+- **Stack-aware:** hovering a stack (bags, bank, etc.) shows vendor, auction and profit totals for the whole stack.
+- **Loss warning:** negative profit is shown in red as `Loss: -X`; profit is green.
+- **Selling tab guard:** blocks Auctionator's Post button (and posting) when a listing would earn less than vendoring, for both the quantity and stack layouts. The check uses the deposit Auctionator calculated for the current listing.
+- **Optional Selling tab breakdown:** show the result and the full calculation (sale total, AH cut, deposit, vendor value) next to the item name in Auctionator's Selling tab, with color-coded labels, deductions and result.
+- **Localized display strings:** 11 client locales, with English fallback.
+- **Settings panel:** Options > AddOns > Auctionator Profit, with a Reset to defaults button.
+- **Slash commands:** `/aprofit` and `/auctionatorprofit`.
+- **Addon List icon:** uses the gold coin icon (`INV_Misc_Coin_02`) in the in-game AddOns list.
+- **Quiet on login:** no chat messages when you log in or reload.
 
 ## Tooltip line
 
@@ -27,7 +27,7 @@ Profit                     1s 25c
 ```
 
 - Uses the same two-column layout as Auctionator's tooltip rows: the label sits on the left and the money value is right-aligned on the same line (`AddDoubleLine`).
-- **Profit** — green when positive, red `Loss` with a negative value when negative. It is calculated from Auctionator's auction price, minus the auction house cut, the listing deposit and the vendor value. Auctionator already shows the auction price and the vendor price is not repeated, so neither gets its own line from this addon.
+- **Profit:** green when positive, red `Loss` with a negative value when negative. It is calculated from Auctionator's auction price, minus the auction house cut, the listing deposit and the vendor value. Auctionator already shows the auction price and the vendor price is not repeated, so neither gets its own line from this addon.
 - The line only appears when both an Auctionator price and a vendor sell price are available. Items with no scan data or no vendor value add nothing.
 - In Shift mode, without Shift held, you get a single `Hold Shift for Auctionator profit` hint instead of the profit line, but only for items that would show a profit (toggleable).
 
@@ -62,11 +62,11 @@ The tooltip profit uses the **Selling tab listing duration** setting for the dep
 
 Open **Options > AddOns > Auctionator Profit** or run `/aprofit options`:
 
-- **Tooltip mode** — Always / Shift only / Off
+- **Tooltip mode:** Always / Shift only / Off
 - **Show the "Hold Shift" hint while an item is hovered**
 - **Block posting when the profit is below vendor**
 - **Show the profit breakdown next to the item name in the Selling tab**
-- **Tooltip listing duration (deposit)** — 2 hours (5%) / 8 hours (20%) / 24 hours (60%)
+- **Tooltip listing duration (deposit):** 2 hours (5%) / 8 hours (20%) / 24 hours (60%)
 - **Reset to defaults**
 
 ## Commands
@@ -94,7 +94,7 @@ All commands use `/aprofit` (alias `/auctionatorprofit`):
 | `AuctionatorProfit.toc` | Addon metadata (`Interface: 16002, 16001`, depends on Auctionator, SavedVariables `AuctionatorProfitDB`, `IconTexture`). |
 | `AuctionatorProfit.lua` | The entire addon in a single file. |
 | `AGENTS.md` | Development notes and design decisions. |
-| `build.mjs` | Development tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
+| `build.mjs` | Development tooling: bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | Publish archive containing only the `.toc` and `.lua` inside an `AuctionatorProfit/` folder (git-ignored). |
 | `assets/icon.jpeg` | Addon icon for the project listing (site asset only, not shipped). |
 | `DESCRIPTION.md` | Project description for the CurseForge page. |
