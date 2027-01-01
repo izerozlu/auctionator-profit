@@ -1,20 +1,10 @@
 # Auctionator Profit
 
+![Auctionator Profit](assets/screenshots-side-by-side.png)
+
 **See what an item really earns you, right in its tooltip.**
 
 Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator). Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also asks for confirmation before Auctionator posts a listing that would sell below vendor.
-
-## Screenshots
-
-![Selling tab profit breakdown](assets/screenshot.png)
-
-![Selling tab loss breakdown](assets/screenshot2.png)
-
-![Below-vendor confirmation dialog](assets/screenshot3.png)
-
-![Item tooltip with profit](assets/screenshot4.png)
-
-![Item tooltip with loss](assets/screenshot5.png)
 
 ## Features
 
@@ -109,8 +99,8 @@ All commands use `/aprofit` (alias `/auctionatorprofit`):
 | `build.mjs` | Development tooling: bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | Publish archive containing only the `.toc` and `.lua` inside an `AuctionatorProfit/` folder (git-ignored). |
 | `assets/icon.png` | Addon icon for the project listing (site asset only, not shipped). |
-| `assets/banner.png` | Publish-page header banner (840x280, site asset only, not shipped). |
 | `assets/screenshot*.png` | Publish-page screenshots (site assets only, not shipped). |
+| `assets/screenshots-side-by-side.png` | Composite screenshot hero image used in README/DESCRIPTION (site asset only, not shipped). |
 | `DESCRIPTION.md` | Project description for the CurseForge page. |
 | `CHANGELOG.md` | Release notes. |
 

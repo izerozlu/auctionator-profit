@@ -1,22 +1,12 @@
 # Auctionator Profit
 
+![Auctionator Profit](assets/screenshots-side-by-side.png)
+
 **Profit over vendor, right in your item tooltips. Hold Shift to peek.**
 
 Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1) that works with [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator). Hover any item to see what you would actually earn over vendoring it after the auction house cut, deposit and vendor value without opening the auction house. Auctionator already shows the auction price in the tooltip; this addon uses that price to show the profit. Hold **Shift** to show the values only when you want them.
 
 It also protects you from bad listings: in Auctionator's Selling tab, a modal confirmation asks before posting an item that would earn less than vendoring.
-
-## Screenshots
-
-![Selling tab profit breakdown](assets/screenshot.png)
-
-![Selling tab loss breakdown](assets/screenshot2.png)
-
-![Below-vendor confirmation dialog](assets/screenshot3.png)
-
-![Item tooltip with profit](assets/screenshot4.png)
-
-![Item tooltip with loss](assets/screenshot5.png)
 
 ## What You Get
 
