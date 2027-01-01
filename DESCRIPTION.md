@@ -13,7 +13,7 @@ It also protects you from bad listings: in Auctionator's Selling tab, a modal co
 - **Tooltip values**: profit over vendor, calculated from Auctionator's auction price (Auctionator already shows the price, so it is not repeated; the vendor price is used for the math and not shown either).
 - **Shift mode** (default): values appear only while you hold Shift, with a short hint while you're not holding it. You can switch to Always or Off in the settings.
 - **Instant Shift response**: press or release Shift while a tooltip is open and the lines update right away.
-- **Stack totals**: hovering a stack shows the totals for the whole stack, not just one item.
+- **Stack totals**: hovering a stack shows the totals for the whole stack, not just one item, with the count next to the `Profit` or `Loss` label (for example `Profit x5`).
 - **Clear colors**: green `Profit: X`, red `Loss: -X`.
 - **Selling tab confirmation**: shows a modal confirmation before posting in Auctionator's Selling tab when a listing would earn less than vendoring, including both quantity and stack layouts.
 - **Optional Selling tab profit breakdown**: show the result and the full calculation next to the item name in the Selling tab: sale total, AH cut, deposit and vendor value, with color-coded labels, deductions and result.

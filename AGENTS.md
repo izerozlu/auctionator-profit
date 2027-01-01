@@ -140,7 +140,9 @@ No automated test suite lives in the addon folder. Useful checks:
   and round the deposit up by one.
 - **Profit-only tooltip line**: the tooltip shows only `Profit`/`Loss` (plus the Shift hint), as an Auctionator-style `AddDoubleLine` row (label left, value right). Auctionator already presents the auction price, and the vendor sell price is still read for the profit and deposit math. Do not add `Auction price` or `Vendor price` lines back unless asked.
 - **Tooltip stack totals**: vendor, auction, deposit and profit are all for
-  `qty = HoveredCount()`; the label stays `Profit`/`Loss`. Quantity 1 means per-item values.
+  `qty = HoveredCount()`; the label stays `Profit`/`Loss` and appends a light blue
+  ` x<qty>` count when `qty > 1`, matching Auctionator's `Auction x16` row. Quantity 1
+  means per-item values and has no count suffix.
 - **Auctionator API only via public `Auctionator.API.v1`**: `GetAuctionPriceByItemLink`
   first, `GetAuctionPriceByItemID` as fallback (both pcall'd; prices <= 0 or secret treated
   as no data). Never read Auctionator's SavedVariables directly.

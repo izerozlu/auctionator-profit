@@ -395,6 +395,8 @@ local function ProcessTooltip(tooltip, data)
   local profit = ns.CalculateProfit(auction * qty, vendorEach, qty, deposit, ns.AH_CUT)
 
   -- Match Auctionator's tooltip rows: label on the left, value right-aligned.
+  -- With multiple items, append the count to the label like Auctionator's
+  -- "Auction x16" row so the total is not mistaken for a single item.
   local label, value, r, g, b
   if profit >= 0 then
     label, value = L.PROFIT, Money(profit)
@@ -402,6 +404,9 @@ local function ProcessTooltip(tooltip, data)
   else
     label, value = L.BELOW, "-" .. Money(-profit)
     r, g, b = 1, 0.25, 0.25
+  end
+  if qty > 1 then
+    label = label .. " " .. COLOR_VENDOR .. "x" .. qty .. COLOR_RESET
   end
   if type(tooltip.AddDoubleLine) == "function" then
     tooltip:AddDoubleLine(label, value, r, g, b, r, g, b)
