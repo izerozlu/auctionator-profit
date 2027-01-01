@@ -2,7 +2,7 @@
 
 **Profit over vendor, right in your item tooltips. Hold Shift to peek.**
 
-Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1) that works with **Auctionator**. Hover any item to see what you would actually earn over vendoring it after the auction house cut, deposit and vendor value without opening the auction house. Auctionator already shows the auction price in the tooltip; this addon uses that price to show the profit. Hold **Shift** to show the values only when you want them.
+Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1) that works with [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator). Hover any item to see what you would actually earn over vendoring it after the auction house cut, deposit and vendor value without opening the auction house. Auctionator already shows the auction price in the tooltip; this addon uses that price to show the profit. Hold **Shift** to show the values only when you want them.
 
 It also protects you from bad listings: in Auctionator's Selling tab, a modal confirmation asks before posting an item that would earn less than vendoring.
 
@@ -54,4 +54,4 @@ Open **Options > AddOns > Auctionator Profit** (or `/aprofit options`):
 
 ## Compatibility
 
-Built for the **WoW: Forever** client (Interface 16002 / 16001). Requires **Auctionator**: prices come from Auctionator's public price API, so the profit line only appears for items with an Auctionator price and a vendor value. Tooltip and Selling tab breakdown strings use the client locale with an English fallback. Settings are saved account-wide in `AuctionatorProfitDB`. A single Lua file with no external libraries.
+Built for the **WoW: Forever** client (Interface 16002 / 16001). Requires [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator): prices come from Auctionator's public price API, so the profit line only appears for items with an Auctionator price and a vendor value. Tooltip and Selling tab breakdown strings use the client locale with an English fallback. Settings are saved account-wide in `AuctionatorProfitDB`. A single Lua file with no external libraries.

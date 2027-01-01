@@ -2,7 +2,7 @@
 
 **See what an item really earns you, right in its tooltip.**
 
-Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside **Auctionator**. Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also asks for confirmation before Auctionator posts a listing that would sell below vendor.
+Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client (versions 1.60.2 and 1.60.1; `Interface: 16002, 16001`) that works alongside [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator). Hover an item to see what you would actually earn over vendoring it, optionally only while holding **Shift**. Auctionator already shows the auction price; this addon uses that price to show the profit. It also asks for confirmation before Auctionator posts a listing that would sell below vendor.
 
 ## Features
 
@@ -50,7 +50,7 @@ The tooltip profit uses the **Selling tab listing duration** setting for the dep
 ## Requirements
 
 - The WoW: Forever client (Interface 16002 / 16001)
-- **Auctionator** (dependency). Prices come from Auctionator's public API, so the profit line only appears for items with an Auctionator price and a vendor value.
+- [**Auctionator**](https://www.curseforge.com/wow/addons/auctionator) (dependency). Prices come from Auctionator's public API, so the profit line only appears for items with an Auctionator price and a vendor value.
 
 ## Installation
 
