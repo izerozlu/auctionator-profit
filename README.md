@@ -109,6 +109,7 @@ All commands use `/aprofit` (alias `/auctionatorprofit`):
 | `build.mjs` | Development tooling: bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | Publish archive containing only the `.toc` and `.lua` inside an `AuctionatorProfit/` folder (git-ignored). |
 | `assets/icon.png` | Addon icon for the project listing (site asset only, not shipped). |
+| `assets/banner.png` | Publish-page header banner (840x280, site asset only, not shipped). |
 | `assets/screenshot*.png` | Publish-page screenshots (site assets only, not shipped). |
 | `DESCRIPTION.md` | Project description for the CurseForge page. |
 | `CHANGELOG.md` | Release notes. |
