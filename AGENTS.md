@@ -24,6 +24,7 @@ public API and the client's tooltip APIs.
 | `build.mjs` | Dev tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
 | `AuctionatorProfit.zip` | The publish archive — rebuilt before each release, always kept in this folder (git-ignored). |
 | `assets/icon.png` | Addon icon for the project listing (1024x1024, site asset only, excluded from the publish archive). |
+| `assets/screenshot*.png` | Publish-page screenshots embedded in README/DESCRIPTION (site assets only, excluded from the publish archive). |
 | `DESCRIPTION.md` | Project description source for the CurseForge page. |
 | `README.md` | Repository landing page. |
 | `CHANGELOG.md` | Release notes — keep the top section in sync with `## Version:` in the `.toc`. |

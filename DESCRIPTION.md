@@ -6,6 +6,18 @@ Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client 
 
 It also protects you from bad listings: in Auctionator's Selling tab, a modal confirmation asks before posting an item that would earn less than vendoring.
 
+## Screenshots
+
+![Selling tab profit breakdown](assets/screenshot.png)
+
+![Selling tab loss breakdown](assets/screenshot2.png)
+
+![Below-vendor confirmation dialog](assets/screenshot3.png)
+
+![Item tooltip with profit](assets/screenshot4.png)
+
+![Item tooltip with loss](assets/screenshot5.png)
+
 ## What You Get
 
 - **Tooltip values**: profit over vendor, calculated from Auctionator's auction price (Auctionator already shows the price, so it is not repeated; the vendor price is used for the math and not shown either).
