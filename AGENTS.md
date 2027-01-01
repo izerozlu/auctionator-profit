@@ -25,7 +25,7 @@ public API and the client's tooltip APIs.
 | `AuctionatorProfit.zip` | The publish archive — rebuilt before each release, always kept in this folder (git-ignored). |
 | `assets/icon.png` | Addon icon for the project listing (1024x1024, site asset only, excluded from the publish archive). |
 | `assets/screenshot*.png` | Source screenshots for the composite (site assets only, excluded from the publish archive). |
-| `assets/screenshots-side-by-side.png` | Composite hero image embedded at the top of README/DESCRIPTION (840x425, site asset only, excluded from the publish archive). |
+| `assets/screenshots-side-by-side.png` | Composite hero image embedded at the top of README/DESCRIPTION (840x429, site asset only, excluded from the publish archive). |
 | `DESCRIPTION.md` | Project description source for the CurseForge page. |
 | `README.md` | Repository landing page. |
 | `CHANGELOG.md` | Release notes — keep the top section in sync with `## Version:` in the `.toc`. |
