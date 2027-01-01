@@ -10,9 +10,9 @@ Auctionator Profit is a World of Warcraft addon for the **WoW: Forever** client 
 
 - **Tooltip values:** profit over vendor on item tooltips, calculated from Auctionator's auction price. Auctionator already shows the auction price itself, so it is not repeated; the vendor price is used for the math but is not shown either.
 - **Profit math:** the buyout after the 5% auction house cut, minus the listing deposit, minus what a vendor would pay.
-- **Three display modes:** **Shift only** (default), **Always**, or **Off**.
+- **Three display modes:** **Shift only** (default), **Always**, or **Off**. **Always** follows Auctionator's tooltip style: a regular hover shows one item, and holding Shift shows the whole stack.
 - **Hold Shift hint:** a muted hint line tells you Shift has values for the hovered item; press or release Shift and the tooltip updates immediately.
-- **Stack-aware:** hovering a stack (bags, bank, etc.) shows vendor, auction and profit totals for the whole stack, with the count next to the `Profit` or `Loss` label (for example `Profit x5`).
+- **Stack-aware:** holding Shift while hovering a stack (bags, bank, etc.) shows vendor, auction and profit totals for the whole stack, with the count next to the `Profit` or `Loss` label (for example `Profit x5`). In Shift only mode, values already require Shift, so the stack total is shown whenever the line appears.
 - **Loss warning:** negative profit is shown in red as `Loss: -X`; profit is green.
 - **Selling tab confirmation:** before posting a listing that would earn less than vendoring, shows a modal confirmation showing the loss. Works for both the quantity and stack layouts and uses the deposit Auctionator calculated for the current listing. You can disable the confirmation in the settings.
 - **Optional Selling tab breakdown:** show the result and the full calculation (sale total, AH cut, deposit, vendor value) next to the item name in Auctionator's Selling tab, with color-coded labels, deductions and result.
@@ -29,9 +29,10 @@ Profit                     1s 25c
 ```
 
 - Uses the same two-column layout as Auctionator's tooltip rows: the label sits on the left and the money value is right-aligned on the same line (`AddDoubleLine`).
-- **Profit:** green when positive, red `Loss` with a negative value when negative. Hovering multiple items appends the count in light blue next to the label, like Auctionator's `Auction x16`. It is calculated from Auctionator's auction price, minus the auction house cut, the listing deposit and the vendor value. Auctionator already shows the auction price and the vendor price is not repeated, so neither gets its own line from this addon.
+- **Profit:** green when positive, red `Loss` with a negative value when negative. When showing a stack total, the count is appended in light blue next to the label, like Auctionator's `Auction x16`. It is calculated from Auctionator's auction price, minus the auction house cut, the listing deposit and the vendor value. Auctionator already shows the auction price and the vendor price is not repeated, so neither gets its own line from this addon.
 - The line only appears when both an Auctionator price and a vendor sell price are available. Items with no scan data or no vendor value add nothing.
-- In Shift mode, without Shift held, you get a single `Hold Shift for Auctionator profit` hint instead of the profit line, but only for items that would show a profit (toggleable).
+- In Shift only mode, without Shift held, you get a single `Hold Shift for Auctionator profit` hint instead of the profit line, but only for items that would show a profit (toggleable).
+- In Always mode, a regular hover shows the single-item profit. Holding Shift changes the line to the whole-stack total, matching Auctionator's stack tooltip behavior, and releasing Shift changes it back.
 
 ## Selling tab breakdown
 

@@ -102,6 +102,9 @@ No automated test suite lives in the addon folder. Useful checks:
   and deposit math but neither is shown as its own line from this addon.
 - Shift mode adds a gray hint (`HINT`) instead of the profit line when Shift is up; the hint
   only appears for items that would show profit (vendor price > 0 and an Auctionator price).
+- Always mode follows Auctionator's stack tooltip style: a normal hover uses `qty = 1`
+  (single item), while holding Shift uses `qty = HoveredCount()` (whole stack with the
+  count suffix). Shift mode always uses the stack when it shows values because Shift is held.
 - `ProcessTooltip` treats an item as having profit data only when `vendorEach > 0` and an
   auction price exists. If item data has not loaded, it adds nothing.
 - Profit in tooltips uses `DepositFor(vendorTotal, db.duration)`; Selling tab uses
@@ -119,7 +122,7 @@ No automated test suite lives in the addon folder. Useful checks:
   (`self.apProfitDetail`, muted labels, orange deduction signs, blue vendor sign, colored
   money) anchored 12 px right of the result. Both are cleared when turned off or unavailable.
 - Live Shift refresh calls `tooltip:RefreshData()` on `MODIFIER_STATE_CHANGED` for
-  LSHIFT/RSHIFT only in shift mode and only while a tooltip shows an item.
+  LSHIFT/RSHIFT in both shift and always modes, and only while a tooltip shows an item.
 - Options changes call `ns.RefreshVisibleTooltips()` so an open tooltip updates immediately.
 - No chat output on load; only slash command replies and errors print.
 
@@ -139,10 +142,12 @@ No automated test suite lives in the addon folder. Useful checks:
   floating point can overshoot an exact copper (e.g. `15 * 0.2 == 3.0000000000000004`)
   and round the deposit up by one.
 - **Profit-only tooltip line**: the tooltip shows only `Profit`/`Loss` (plus the Shift hint), as an Auctionator-style `AddDoubleLine` row (label left, value right). Auctionator already presents the auction price, and the vendor sell price is still read for the profit and deposit math. Do not add `Auction price` or `Vendor price` lines back unless asked.
-- **Tooltip stack totals**: vendor, auction, deposit and profit are all for
-  `qty = HoveredCount()`; the label stays `Profit`/`Loss` and appends a light blue
-  ` x<qty>` count when `qty > 1`, matching Auctionator's `Auction x16` row. Quantity 1
-  means per-item values and has no count suffix.
+- **Tooltip stack totals**: vendor, auction, deposit and profit are all for the chosen
+  `qty`; the label stays `Profit`/`Loss` and appends a light blue ` x<qty>` count when
+  `qty > 1`, matching Auctionator's `Auction x16` row. In Shift mode `qty = HoveredCount()`
+  whenever values show (Shift is down). In Always mode a normal hover is `qty = 1`, and
+  holding Shift switches to `qty = HoveredCount()`, matching Auctionator's single-item
+  hover vs Shift stack total behavior. Quantity 1 has no count suffix.
 - **Auctionator API only via public `Auctionator.API.v1`**: `GetAuctionPriceByItemLink`
   first, `GetAuctionPriceByItemID` as fallback (both pcall'd; prices <= 0 or secret treated
   as no data). Never read Auctionator's SavedVariables directly.

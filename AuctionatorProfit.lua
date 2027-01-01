@@ -389,7 +389,13 @@ local function ProcessTooltip(tooltip, data)
     return
   end
 
-  local qty = HoveredCount()
+  -- Match Auctionator's stack tooltip behavior: normal hover shows one item,
+  -- holding Shift shows the whole stack. In Shift-only mode Shift is already
+  -- down here (the hint path returned above), so both modes use the stack.
+  local qty = 1
+  if mode == "shift" or ShiftDown() then
+    qty = HoveredCount()
+  end
   local vendorTotal = vendorEach * qty
   local deposit = ns.DepositFor(vendorTotal, db.duration)
   local profit = ns.CalculateProfit(auction * qty, vendorEach, qty, deposit, ns.AH_CUT)
@@ -442,7 +448,8 @@ end
 
 local function OnModifierStateChanged(key)
   if type(key) ~= "string" or not key:find("SHIFT", 1, true) then return end
-  if DB().mode ~= "shift" then return end
+  local mode = DB().mode
+  if mode ~= "shift" and mode ~= "always" then return end
   RedrawTooltip(GameTooltip)
   RedrawTooltip(ItemRefTooltip)
 end
